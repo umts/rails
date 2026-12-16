@@ -39,8 +39,10 @@ module UMTS
           # rubocop:disable-next Rails/Exit
           abort('The Rails environment is running in production mode!') if Rails.env.production?
 
+          require 'capybara'
           require 'factory_bot_rails'
           require 'rspec/rails'
+          require 'selenium-webdriver'
           require 'shoulda-matchers'
 
           Rails.root.glob('spec/support/**/*.rb').sort_by(&:to_s).each { |f| require f }
