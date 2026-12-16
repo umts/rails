@@ -1,7 +1,3 @@
-exclude:
-  - "./.bundle/**/*"
-  - "./vendor/**/*"
-
 linters:
   ClassesBeforeIds:
     EnforcedStyle: id

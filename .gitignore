@@ -9,5 +9,6 @@
 /spec/dummy/public/assets/
 /spec/dummy/tmp/
 /spec/examples.txt
+/vendor/
 umts-rails-*.gem
 umts-rails-*.tgz

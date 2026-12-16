@@ -1,1 +1,4 @@
 inherits_from: ./config/haml-lint.yml
+exclude:
+  - ".bundle/**/*"
+  - "vendor/**/*"

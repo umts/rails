@@ -4,8 +4,13 @@ Shared configuration for the following linters are provided.
 
 ## haml-lint
 
+There is no support for sharing `exclude` settings, so they must be specified explicitly.
+
 ```yaml
 # .haml-lint.yml
+exclude:
+  - ".bundle/**/*"
+  - "vendor/**/*"
 inherit_gem:
   umts-rails: config/haml-lint.yml
 ```
