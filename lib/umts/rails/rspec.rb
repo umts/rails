@@ -37,7 +37,7 @@ module UMTS
 
         def use_default_rails_helper # rubocop:disable Metrics
           # rubocop:disable-next Rails/Exit
-          abort('The Rails environment is running in production mode!') if Rails.env.production?
+          abort('The Rails environment is running in production mode!') if ::Rails.env.production?
 
           require 'capybara'
           require 'factory_bot_rails'
@@ -45,7 +45,7 @@ module UMTS
           require 'selenium-webdriver'
           require 'shoulda-matchers'
 
-          Rails.root.glob('spec/support/**/*.rb').sort_by(&:to_s).each { |f| require f }
+          ::Rails.root.glob('spec/support/**/*.rb').sort_by(&:to_s).each { |f| require f }
 
           begin
             ActiveRecord::Migration.maintain_test_schema!
@@ -54,7 +54,7 @@ module UMTS
           end
 
           ::RSpec.configure do |config|
-            config.fixture_paths = [Rails.root.join('spec/fixtures')]
+            config.fixture_paths = [::Rails.root.join('spec/fixtures')]
             config.use_transactional_fixtures = true
             config.infer_spec_type_from_file_location!
             config.filter_rails_from_backtrace!
