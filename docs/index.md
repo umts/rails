@@ -9,5 +9,5 @@ hero:
       link: /installation
     - theme: alt
       text: Reference
-      link: /linters
+      link: /development-tools
 ---
