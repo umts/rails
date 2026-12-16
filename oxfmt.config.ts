@@ -1,1 +1,1 @@
-export { default } from "./config/oxfmt.ts";
+export { default } from "./config/oxfmt.js";
