@@ -19,8 +19,10 @@ Gem::Specification.new do |spec|
     Dir['{app,config,db,lib}/**/*', 'LICENSE.md', 'README.md']
   end
 
+  spec.add_dependency 'factory_bot_rails', '>= 6.5.1'
   spec.add_dependency 'haml_lint', '>= 0.78.0'
-  spec.add_dependency 'rails', '>= 8.1', '< 8.2'
+  spec.add_dependency 'rails', '>= 8.1.0', '< 8.2.0'
+  spec.add_dependency 'rspec-rails', '>= 8.1.0'
   spec.add_dependency 'rubocop-capybara', '>= 3.1.0'
   spec.add_dependency 'rubocop-factory_bot', '>= 2.28.0'
   spec.add_dependency 'rubocop-performance', '>= 1.27.0'
@@ -28,5 +30,6 @@ Gem::Specification.new do |spec|
   spec.add_dependency 'rubocop-rake', '>= 0.7.1'
   spec.add_dependency 'rubocop-rspec', '>= 3.11.0'
   spec.add_dependency 'rubocop-rspec_rails', '>= 2.33.0'
+  spec.add_dependency 'shoulda-matchers', '>= 8.0.1'
   spec.required_ruby_version = '>= 3.3.0'
 end
