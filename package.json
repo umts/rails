@@ -6,11 +6,20 @@
     "url": "https://github.com/umts/rails"
   },
   "files": [
+    "config/oxfmt.ts",
+    "config/oxlint.ts",
     "LICENSE.md",
     "README.md"
   ],
   "type": "module",
-  "exports": {},
+  "exports": {
+    "./oxfmt": {
+      "import": "./config/oxfmt.ts"
+    },
+    "./oxlint": {
+      "import": "./config/oxlint.ts"
+    }
+  },
   "scripts": {
     "docs": "vitepress dev docs",
     "fmt": "oxfmt",
@@ -28,7 +37,10 @@
     "stylelint-config-standard-scss": "*",
     "vitepress": "2.0.0-alpha.20"
   },
-  "peerDependencies": {},
+  "peerDependencies": {
+    "oxfmt": ">= 0.83.0",
+    "oxlint": ">= 1.98.0"
+  },
   "peerDependenciesMeta": {},
   "allowScripts": {
     "@parcel/watcher": true,
