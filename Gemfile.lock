@@ -2,6 +2,7 @@ PATH
   remote: .
   specs:
     umts-rails (0.0.0.pre.dev)
+      haml_lint (>= 0.78.0)
       rails (>= 8.1, < 8.2)
       rubocop-capybara (>= 3.1.0)
       rubocop-factory_bot (>= 2.28.0)

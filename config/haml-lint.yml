@@ -1,0 +1,9 @@
+exclude:
+  - ".bundle/**/*"
+  - "vendor/**/*"
+
+linters:
+  ClassesBeforeIds:
+    EnforcedStyle: id
+  LineLength:
+    max: 120

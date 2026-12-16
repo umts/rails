@@ -19,6 +19,7 @@ Gem::Specification.new do |spec|
     Dir['{app,config,db,lib}/**/*', 'LICENSE.md', 'README.md']
   end
 
+  spec.add_dependency 'haml_lint', '>= 0.78.0'
   spec.add_dependency 'rails', '>= 8.1', '< 8.2'
   spec.add_dependency 'rubocop-capybara', '>= 3.1.0'
   spec.add_dependency 'rubocop-factory_bot', '>= 2.28.0'
