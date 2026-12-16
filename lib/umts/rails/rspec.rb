@@ -5,10 +5,10 @@ module UMTS
   module Rails
     module RSpec
       class << self
-        def use_default_spec_helper # rubocop:disable Metrics
+        def use_default_spec_helper! # rubocop:disable Metrics
           require 'simplecov'
 
-          SimpleCov.start 'rails' do
+          ::SimpleCov.start 'rails' do
             cover_views
             track_tests
             enable_coverage :branch, :method
@@ -31,16 +31,17 @@ module UMTS
             config.default_formatter = 'doc' if config.files_to_run.one?
             config.profile_examples = 10
             config.order = :random
-            Kernel.srand config.seed
+            ::Kernel.srand config.seed
           end
         end
 
-        def use_default_rails_helper # rubocop:disable Metrics
+        def use_default_rails_helper! # rubocop:disable Metrics
           # rubocop:disable-next Rails/Exit
           abort('The Rails environment is running in production mode!') if ::Rails.env.production?
 
           require 'capybara'
           require 'factory_bot_rails'
+          require 'faker'
           require 'rspec/rails'
           require 'selenium-webdriver'
           require 'shoulda-matchers'
@@ -48,8 +49,8 @@ module UMTS
           ::Rails.root.glob('spec/support/**/*.rb').sort_by(&:to_s).each { |f| require f }
 
           begin
-            ActiveRecord::Migration.maintain_test_schema!
-          rescue ActiveRecord::PendingMigrationError => e
+            ::ActiveRecord::Migration.maintain_test_schema!
+          rescue ::ActiveRecord::PendingMigrationError => e
             abort e.to_s.strip # rubocop:disable Rails/Exit
           end
 
@@ -59,8 +60,12 @@ module UMTS
             config.infer_spec_type_from_file_location!
             config.filter_rails_from_backtrace!
 
-            config.include ActiveSupport::Testing::TimeHelpers
-            config.include FactoryBot::Syntax::Methods
+            config.include ::ActiveSupport::Testing::TimeHelpers
+            config.include ::FactoryBot::Syntax::Methods
+
+            config.before do
+              Faker::UniqueGenerator.clear
+            end
 
             config.before :each, type: :system do
               driven_by :rack_test
@@ -71,7 +76,7 @@ module UMTS
             end
           end
 
-          Shoulda::Matchers.configure do |config|
+          ::Shoulda::Matchers.configure do |config|
             config.integrate do |with|
               with.test_framework :rspec
               with.library :rails
