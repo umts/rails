@@ -1,0 +1,37 @@
+{
+  "name": "@umts/rails",
+  "version": "0.0.0-dev",
+  "description": "Common UMTS Rails components.",
+  "repository": {
+    "url": "https://github.com/umts/rails"
+  },
+  "files": [
+    "LICENSE.md",
+    "README.md"
+  ],
+  "type": "module",
+  "exports": {},
+  "scripts": {
+    "docs": "vitepress dev docs",
+    "fmt": "oxfmt",
+    "fmt:check": "oxfmt --check",
+    "lint": "oxlint",
+    "lint:css": "stylelint **/*.css **/*.scss"
+  },
+  "devDependencies": {
+    "conventional-changelog-conventionalcommits": "< 10",
+    "oxfmt": "*",
+    "oxlint": "*",
+    "semantic-release": "*",
+    "stylelint": "*",
+    "stylelint-config-standard": "*",
+    "stylelint-config-standard-scss": "*",
+    "vitepress": "2.0.0-alpha.20"
+  },
+  "peerDependencies": {},
+  "peerDependenciesMeta": {},
+  "allowScripts": {
+    "@parcel/watcher": true,
+    "fsevents": true
+  }
+}

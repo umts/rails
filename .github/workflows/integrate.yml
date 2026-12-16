@@ -1,0 +1,24 @@
+on:
+  workflow_call:
+jobs:
+  haml-lint:
+    name: lib
+    uses: umts/shared-workflows/.github/workflows/haml-lint.yml@f6ee75dbead3ccf74ead0adb09f6fb71452e91b6 # main
+  oxfmt:
+    name: lib
+    uses: umts/shared-workflows/.github/workflows/oxfmt.yml@f6ee75dbead3ccf74ead0adb09f6fb71452e91b6 # main
+  oxlint:
+    name: lib
+    uses: umts/shared-workflows/.github/workflows/oxlint.yml@f6ee75dbead3ccf74ead0adb09f6fb71452e91b6 # main
+  rspec:
+    name: lib
+    uses: umts/shared-workflows/.github/workflows/rspec.yml@f6ee75dbead3ccf74ead0adb09f6fb71452e91b6 # main
+    with:
+      node: true
+      setup_command: "bin/rails javascript:build css:build"
+  rubocop:
+    name: lib
+    uses: umts/shared-workflows/.github/workflows/rubocop.yml@f6ee75dbead3ccf74ead0adb09f6fb71452e91b6 # main
+  stylelint:
+    name: lib
+    uses: umts/shared-workflows/.github/workflows/stylelint.yml@f6ee75dbead3ccf74ead0adb09f6fb71452e91b6 # main
