@@ -1,6 +1,6 @@
-# Linters
+# Development Tools
 
-Shared configuration for the following linters are provided.
+Shared configuration for the following development tools are provided.
 
 ## haml-lint
 
@@ -27,6 +27,24 @@ export { default } from "@umts/rails/oxfmt";
 ```typescript
 // oxlint.config.ts
 export { default } from "@umts/rails/oxlint";
+```
+
+## rspec
+
+```ruby
+# spec/spec_helper.rb
+require 'umts/rails/rspec'
+
+UMTS::Rails::RSpec.use_default_spec_helper!
+```
+
+```ruby
+# spec/rails_helper.rb
+
+ENV['RAILS_ENV'] ||= 'test'
+require_relative '../config/environment'
+
+UMTS::Rails::RSpec.use_default_rails_helper!
 ```
 
 ## rubocop

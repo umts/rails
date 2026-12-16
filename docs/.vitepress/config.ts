@@ -14,7 +14,7 @@ export default defineConfig({
       },
       {
         text: "Reference",
-        items: [{ text: "Linters", link: "/linters" }],
+        items: [{ text: "Development Tools", link: "/development-tools" }],
       },
     ],
     socialLinks: [{ icon: "github", link: "https://github.com/umts/rails" }],
