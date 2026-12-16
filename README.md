@@ -55,9 +55,8 @@ that all commits since the last release adhere to the standard before triggering
 
 ## License
 
-The application is available as open source under the terms of the [MIT License](license).
+The application is available as open source under the terms of the [MIT License](LICENSE.md).
 
 [conventional-commits]: https://www.conventionalcommits.org/en/v1.0.0/#summary
 [github]: https://github.com/umts/rails
-[license]: https://opensource.org/licenses/MIT
 [semantic-release]: https://github.com/semantic-release/semantic-release
