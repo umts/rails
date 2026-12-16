@@ -33,5 +33,6 @@ Gem::Specification.new do |spec|
   spec.add_dependency 'rubocop-rspec_rails', '>= 2.33.0'
   spec.add_dependency 'selenium-webdriver', '>= 4.55.0'
   spec.add_dependency 'shoulda-matchers', '>= 8.0.1'
+  spec.add_dependency 'simplecov', '>= 1.3.2'
   spec.required_ruby_version = '>= 3.3.0'
 end
