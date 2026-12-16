@@ -1,1 +1,1 @@
-export { default } from "./config/oxlint.ts";
+export { default } from "./config/oxlint.js";

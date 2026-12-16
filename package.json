@@ -14,13 +14,13 @@
   "type": "module",
   "exports": {
     "./oxfmt": {
-      "import": "./config/oxfmt.ts"
+      "import": "./config/oxfmt.js"
     },
     "./oxlint": {
-      "import": "./config/oxlint.ts"
+      "import": "./config/oxlint.js"
     },
     "./stylelint": {
-      "import": "./config/stylelint.ts"
+      "import": "./config/stylelint.js"
     }
   },
   "scripts": {
