@@ -1,8 +1,4 @@
-linters:
-  ClassesBeforeIds:
-    EnforcedStyle: id
-  LineLength:
-    max: 120
+inherits_from: ./config/haml-lint.yml
 exclude:
-  - .bundle/**/*
-  - vendor/**/*
+  - ".bundle/**/*"
+  - "vendor/**/*"
