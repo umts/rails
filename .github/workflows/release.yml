@@ -25,5 +25,6 @@ jobs:
           cache: npm
       - run: npm ci
       - env:
+          GEM_HOST_API_KEY: ${{ secrets.GEM_HOST_API_KEY }}
           GITHUB_TOKEN: ${{ steps.generate-token.outputs.token }}
         run: npx semantic-release
