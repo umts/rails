@@ -6,8 +6,9 @@
     "url": "https://github.com/umts/rails"
   },
   "files": [
-    "config/oxfmt.ts",
-    "config/oxlint.ts",
+    "config/oxfmt.js",
+    "config/oxlint.js",
+    "config/stylelint.js",
     "LICENSE.md",
     "README.md"
   ],
