@@ -19,7 +19,7 @@ function exec(command, args = []) {
 export async function prepare(config, context) {
   const versionFile = "./lib/umts/rails/version.rb";
   const prev = fs.readFileSync(versionFile, { encoding: "UTF-8" });
-  const next = prev.replace(/VERSION = ".+?"/u, `VERSION = "${context.nextRelease.version}"`);
+  const next = prev.replace(/VERSION = '.+?'/u, `VERSION = '${context.nextRelease.version}'`);
   fs.writeFileSync(versionFile, next);
   await exec("bin/rake", ["build"]);
 }
