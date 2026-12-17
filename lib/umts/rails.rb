@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative 'rails/collector'
+require_relative 'rails/core_ext'
 require_relative 'rails/engine'
 require_relative 'rails/version'
 
