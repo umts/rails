@@ -9,7 +9,10 @@ module UMTS
         @code = params[:code]
         @name = Rack::Utils::HTTP_STATUS_CODES[@code]
         @description = t("umts.errors.#{@code}", default: t('umts.errors.default'))
-        render 'umts/errors/show', status: @code
+        respond_to do |format|
+          format.html { render 'umts/errors/show', status: @code }
+          format.any { head @code }
+        end
       end
     end
   end
