@@ -5,8 +5,13 @@ module UMTS
     module ErrorsController
       extend ActiveSupport::Concern
 
+      included do
+        skip_forgery_protection
+        wrap_parameters false
+      end
+
       def show
-        @code = params[:code]
+        @code = request.path_parameters[:code]
         @name = Rack::Utils::HTTP_STATUS_CODES[@code]
         @description = t("umts.errors.#{@code}", default: t('umts.errors.default'))
         respond_to do |format|
