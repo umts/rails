@@ -1,5 +1,5 @@
 -# locals: (nav_expand: nil)
-- collector = UMTS::Brand::Collector.new(self, :heading, :nav_items, :body)
+- collector = UMTS::Rails::Collector.new(self, :heading, :nav_items, :body)
 - yield collector
 %section
   .navbar.align-items-end.border-bottom.mb-3.pt-0{ class: ['navbar-expand', nav_expand].compact_blank.join('-') }

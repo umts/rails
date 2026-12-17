@@ -389,21 +389,17 @@ PLATFORMS
 DEPENDENCIES
   capybara
   cssbundling-rails
+  faker
   haml-lint
   haml-rails
   jsbundling-rails
+  kaminari
   listen
   overcommit
   propshaft
   puma
   rake
   rspec-rails
-  rubocop-capybara
-  rubocop-performance
-  rubocop-rails
-  rubocop-rake
-  rubocop-rspec
-  rubocop-rspec_rails
   simplecov
   umts-rails!
   web-console
