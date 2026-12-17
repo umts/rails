@@ -6,22 +6,17 @@
     "url": "https://github.com/umts/rails"
   },
   "files": [
-    "config/oxfmt.js",
-    "config/oxlint.js",
-    "config/stylelint.js",
+    "dist/oxfmt.js",
+    "dist/oxlint.js",
+    "dist/stylelint.js",
     "LICENSE.md",
     "README.md"
   ],
   "type": "module",
   "exports": {
-    "./oxfmt": {
-      "import": "./config/oxfmt.js"
-    },
-    "./oxlint": {
-      "import": "./config/oxlint.js"
-    },
-    "./stylelint": {
-      "import": "./config/stylelint.js"
+    "./*": {
+      "import": "./dist/*.js",
+      "sass": "./dist/*.scss"
     }
   },
   "scripts": {
