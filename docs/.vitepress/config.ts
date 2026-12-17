@@ -14,7 +14,13 @@ export default defineConfig({
       },
       {
         text: "Reference",
-        items: [{ text: "Development Tools", link: "/development-tools" }],
+        items: [
+          { text: "Development tools", link: "/development-tools" },
+          { text: "Error pages", link: "/error-pages" },
+          { text: "Flash helpers", link: "/flash-helpers" },
+          { text: "Layouts", link: "/layouts" },
+          { text: "Styles", link: "/styles" },
+        ],
       },
     ],
     socialLinks: [{ icon: "github", link: "https://github.com/umts/rails" }],

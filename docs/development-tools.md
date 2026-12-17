@@ -1,4 +1,4 @@
-# Development Tools
+# Development tools
 
 Shared configuration for the following development tools are provided.
 
