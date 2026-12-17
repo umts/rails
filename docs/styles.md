@@ -6,7 +6,7 @@ library should be the source of truth for core styling.
 ## bootstrap
 
 ```scss
-@use "pkg:@umts/bootstrap";
+@use "pkg:@umts/rails/bootstrap";
 ```
 
 - configures automatic light/dark mode switching
@@ -15,7 +15,7 @@ library should be the source of truth for core styling.
 ## datatables.net
 
 ```scss
-@use "pkg:@umts/datatables.net";
+@use "pkg:@umts/rails/datatables.net";
 ```
 
 - imports bootstrap 5 theme
@@ -28,10 +28,10 @@ library should be the source of truth for core styling.
 
 ```scss
 // for apps that have switched to propshaft
-@use "pkg:@umts/fontawesome";
+@use "pkg:@umts/rails/fontawesome";
 
 // for apps still using sprockets
-@use "pkg:@umts/fontawesome" with (
+@use "pkg:@umts/rails/fontawesome" with (
   $asset-path: "@fortawesome/fontawesome-free/webfonts"
 );
 ```
@@ -43,7 +43,7 @@ library should be the source of truth for core styling.
 ## fullcalendar
 
 ```scss
-@use "pkg:@umts/fullcalendar";
+@use "pkg:@umts/rails/fullcalendar";
 ```
 
 - imports bootstrap 5 theme (must still be selected at the js level)
@@ -58,10 +58,10 @@ Automatically detected and set up.
 ## public-sans
 
 ```scss
-@use "pkg:@umts/public-sans";
+@use "pkg:@umts/rails/public-sans";
 
 // for apps still using sprockets
-@use "pkg:@umts/fontawesome" with (
+@use "pkg:@umts/rails/public-sans" with (
   $asset-path: "@fontsource/public-sans/files
 );
 ```
@@ -72,7 +72,7 @@ Automatically detected and set up.
 ## tom-select
 
 ```scss
-@use "pkg:@umts/tom-select";
+@use "pkg:@umts/rails/tom-select";
 ```
 
 - imports bootstrap 5 theme

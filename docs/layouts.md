@@ -59,7 +59,7 @@ en:
 Implement custom flashes by adding a `flash` partial in your app's view path lookup chain.
 
 ```haml
--# app/view/application/_flash.html.haml
+-# app/views/application/_flash.html.haml
 
 - if flash.present?
   .alert.alert-primary
@@ -75,7 +75,7 @@ The public/private layouts wrap the content in a styled container and assume the
 If you wish to omit a navbar, use the `bare` layout instead.
 
 ```haml
--# app/view/application/_navbar.html.haml
+-# app/views/application/_navbar.html.haml
 %nav.navbar.navbar-expand
   -# ...
 ```
@@ -109,7 +109,7 @@ to cleanly collect subsections.
 
 ```haml
 -# Without nav items
-= render layout: 'umts/resource', locals: { heading: 'Page title' } do |resource|
+= render layout: 'umts/resource' do |resource|
   - resource.heading 'Page title'
   - resource.body do
     Page content
