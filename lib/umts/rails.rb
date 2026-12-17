@@ -3,24 +3,16 @@
 require_relative 'rails/collector'
 require_relative 'rails/core_ext'
 require_relative 'rails/engine'
-require_relative 'rails/errors_controller'
+require_relative 'rails/errors'
 require_relative 'rails/version'
 
 module UMTS
   module Rails
+    mattr_reader :using_dynamic_error_pages, :using_university_trademarks, :using_oauth
+    mattr_accessor :development_login_users
+
     class << self
-      attr_reader :using_university_trademarks, :using_dynamic_error_pages
-
-      def use_university_trademarks!
-        ::Rails.application.config.assets.paths += [trademark_root]
-        ::Rails.application.config.assets.precompile += trademark_paths
-        @using_university_trademarks = true
-      end
-
-      def use_dynamic_error_pages!
-        ::Rails.application.config.exceptions_app = ::Rails.application.routes
-        @using_dynamic_error_pages = true
-      end
+      def entra_tenant_id = '7bd08b0b-3395-4dc1-94bb-d0b2e56a497f'
 
       def protect_university_trademarks!
         return if using_university_trademarks
@@ -28,7 +20,41 @@ module UMTS
         raise 'Not opted in to university trademarks'
       end
 
+      def use_dynamic_error_pages!
+        ::Rails.application.config.exceptions_app = ::Rails.application.routes
+        @using_dynamic_error_pages = true
+      end
+
+      def use_oauth!
+        OmniAuth.config.logger = Rails.logger
+        OmniAuth.config.request_validation_phase = OmniAuth::AuthenticityTokenProtection.new(key: :_csrf_token)
+        Rails.application.config.middleware.use OmniAuth::Builder do
+          provider :entra_id, entra_credentials
+          if Rails.env.development? # simplecov:disable branch
+            # simplecov:disable
+            provider :developer, fields: %i[uid email first_name last_name], uid_field: :uid
+            # simplecov:enable
+          end
+        end
+        @using_oauth = true
+      end
+
+      def use_university_trademarks!
+        ::Rails.application.config.assets.paths += [trademark_root]
+        ::Rails.application.config.assets.precompile += trademark_paths
+        @using_university_trademarks = true
+      end
+
       private
+
+      # TODO: Replace usages with creds api once on rails 8.2.
+      def creds(*keys) = ::ENV.fetch(keys.join('__').upcase, ::Rails.application.credentials.dig(*keys))
+
+      def entra_credentials
+        { tenant_id: entra_tenant_id,
+          client_id: creds(:entra_id, :client_id),
+          client_secret: creds(:entra_id, :client_secret) }
+      end
 
       def trademark_root = ::UMTS::Rails::Engine.root.join('app/trademarks/')
 

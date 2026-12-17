@@ -3,6 +3,10 @@
 module UMTS
   module Rails
     class Engine < ::Rails::Engine
+      initializer 'umts-auth.action_policy' do
+        ::Rails.application.config.action_dispatch.rescue_responses['ActionPolicy::Unauthorized'] = :forbidden
+      end
+
       initializer 'umts-rails.asset' do
         ::Rails.application.config.assets.paths += [
           ::Rails.root.join('node_modules/@fontsource/public-sans/files'),
