@@ -1,1 +1,1 @@
-export { default } from "./config/stylelint.js";
+export { default } from "./dist/stylelint.js";

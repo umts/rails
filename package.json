@@ -6,22 +6,15 @@
     "url": "https://github.com/umts/rails"
   },
   "files": [
-    "config/oxfmt.js",
-    "config/oxlint.js",
-    "config/stylelint.js",
+    "dist/",
     "LICENSE.md",
     "README.md"
   ],
   "type": "module",
   "exports": {
-    "./oxfmt": {
-      "import": "./config/oxfmt.js"
-    },
-    "./oxlint": {
-      "import": "./config/oxlint.js"
-    },
-    "./stylelint": {
-      "import": "./config/stylelint.js"
+    "./*": {
+      "import": "./dist/*.js",
+      "sass": "./dist/*.scss"
     }
   },
   "scripts": {
@@ -37,13 +30,37 @@
     "vitepress": "2.0.0-alpha.20"
   },
   "peerDependencies": {
+    "@fontsource-utils/scss": "0.2.*",
+    "@fontsource/public-sans": "5.*",
+    "@fortawesome/fontawesome-free": "7.*",
+    "@fullcalendar/bootstrap5": "7.*",
+    "bootstrap": "5.3.*",
+    "datatables.net-bs5": "3.*",
+    "fullcalendar": "7.*",
     "oxfmt": ">= 0.83.0",
     "oxlint": ">= 1.98.0",
     "stylelint": ">= 18.2.0",
-    "stylelint-config-standard": "41.1.0",
-    "stylelint-config-standard-scss": "18.0.0"
+    "stylelint-config-standard": ">= 41.1.0",
+    "stylelint-config-standard-scss": ">= 18.0.0",
+    "tom-select": "2.*"
   },
-  "peerDependenciesMeta": {},
+  "peerDependenciesMeta": {
+    "@fortawesome/fontawesome-free": {
+      "optional": true
+    },
+    "@fullcalendar/bootstrap5": {
+      "optional": true
+    },
+    "datatables.net-bs5": {
+      "optional": true
+    },
+    "fullcalendar": {
+      "optional": true
+    },
+    "tom-select": {
+      "optional": true
+    }
+  },
   "allowScripts": {
     "@parcel/watcher": true,
     "fsevents": true

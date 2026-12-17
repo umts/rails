@@ -1,0 +1,40 @@
+en:
+  umts:
+    department:
+      name: Transportation Services
+      parent_name: Facilities & Campus Services
+    flash:
+      dismiss: Dismiss
+      success: Successfully %{action} %{subject}
+      performed:
+        create: created
+        update: updated
+        destroy: deleted
+    errors:
+      default: We're sorry, but something went wrong.
+      400: The server cannot process the request due to a client error. Please check the request and try again.
+      401: >
+        You do not have permission to access this page.
+        If you believe you should have access, please contact the site administrator.
+      403: >
+        You do not have permission to access this page.
+        If you believe you should have access, please contact the site administrator.
+      404: >
+        The page you were looking for doesn't exist.
+        You may have mistyped the address or the page may have moved.
+      406: Your browser is not supported. Please upgrade your browser to continue.
+      422: The change you wanted was rejected. Please try again.
+    university:
+      accessibility: Accessibility
+      apply: Apply
+      give: Give
+      name:
+        shortform: UMass Amherst
+        longform: University of Massachusetts Amherst
+      non_discrimination_notice: Non-discrimination notice
+      privacy: Privacy
+      search: Search
+      site_policies: Site policies
+      terms_of_use: Terms of use
+      toggle_navigation: Toggle university navigation
+      visit: Visit
