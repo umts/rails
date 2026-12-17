@@ -1,0 +1,73 @@
+:ruby
+  UMTS::Rails.protect_university_trademarks!
+  public_header_links = {
+    t('umts.university.visit') => 'https://umass.edu/admissions/undergraduate-admissions/visit',
+    t('umts.university.apply') => 'https://umass.edu/admissions',
+    t('umts.university.give') => 'https://umass.edu/give',
+    safe_join([tag.i(class: 'fa-solid fa-search'),
+               tag.span(t('umts.university.search'), class: 'visually-hidden')]) => 'https://umass.edu/search'
+  }
+  public_footer_links = {
+    t('umts.university.site_policies') => 'https://www.umass.edu/gateway/site-policies',
+    t('umts.university.privacy') => 'https://www.umass.edu/policy/information-privacy-policy',
+    t('umts.university.non_discrimination_notice') =>
+      'https://www.umass.edu/policy/affirmative-action-non-discrimination-and-title-ix-non-discrimination-policy',
+    t('umts.university.accessibility') => 'https://www.umass.edu/accessibility',
+    t('umts.university.terms_of_use') =>
+      'https://www.umass.edu/policy/acceptable-use-information-technology-resources'
+  }
+  link_reset_classes = 'text-white link-underline-light link-underline-opacity-0 link-underline-opacity-100-hover'
+- content_for :header do
+  .bg-primary.text-white{ 'data-bs-theme': 'dark' }
+    .container
+      %nav.navbar.navbar-expand-sm
+        = link_to 'https://umass.edu', class: 'navbar-brand' do
+          = image_tag 'umts/university-wordmark-longform.svg',
+                      alt: t('umts.university_name_longformform'),
+                      height: '30px',
+                      class: 'd-none d-lg-block'
+          = image_tag 'umts/university-wordmark-shortform.svg',
+                      alt: t('umts.university_name_shortform'),
+                      height: '30px',
+                      class: 'd-block d-lg-none'
+        = button_tag type: 'button', class: 'navbar-toggler',
+                     data: { 'bs-toggle': 'collapse', 'bs-target': '#university-header-nav-items' },
+                     aria: { controls: 'university-header-nav-items',
+                             expanded: 'false',
+                             label: t('umts.university_navigation') } do
+          %span.navbar-toggler-icon
+        #university-header-nav-items.collapse.navbar-collapse
+          %ul.navbar-nav.nav-underline.gap-1.ms-auto
+            - public_header_links.each do |name, href|
+              %li.nav-item= link_to name, href, class: 'nav-link text-white'
+  .bg-body.text-body.border-bottom
+    .container.py-4
+      .d-flex.align-items-center.gap-3
+        = image_tag 'umts/university-collegiate-m.svg',
+                    alt: t('umts.university.name.shortform'), height: '70px'
+        .fs-4
+          .lh-sm.text-body.text-decoration-none= t('umts.department.parent_name')
+          .lh-sm.text-primary-emphasis.text-decoration-none.fw-bold= t('umts.department.name')
+  .bg-body-tertiary.border-bottom
+    .container= render partial: 'navbar'
+- content_for :footer do
+  .bg-primary.text-white{ 'data-bs-theme': 'dark' }
+    .container.py-4
+      .row.g-3
+        .col-12.col-lg-auto.d-flex.justify-content-center.justify-content-lg-start.align-items-center
+          = link_to 'https://umass.edu' do
+            = image_tag 'umts/university-collegiate-m-lockup-longform.svg',
+                        alt: t('umts.university.name.longform'), height: '60px'
+        .col-12.col-lg.d-flex.flex-column.justify-content-between.align-items-center.align-items-lg-end.gap-2
+          %div
+            &copy;#{Date.current.year}
+            = link_to t('umts.university.name.longform'), 'https://umass.edu', class: link_reset_classes
+          %nav
+            :ruby
+              nav_links = public_footer_links.map do |text, href|
+                link_to(text, href, class: "d-block d-md-inline text-center #{link_reset_classes}")
+              end
+            - nav_link_separator = capture do
+              %span.d-none.d-md-inline.mx-1<> &bull;
+            = safe_join nav_links, nav_link_separator
+= render template: 'layouts/umts/application', locals: { body: 'bg-primary' }

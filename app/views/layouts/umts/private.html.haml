@@ -1,0 +1,4 @@
+- content_for :header do
+  .bg-body-tertiary.border-bottom
+    .container= render partial: 'navbar'
+= render template: 'layouts/umts/application', locals: { body: 'bg-body-tertiary' }

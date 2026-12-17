@@ -23,6 +23,7 @@ Gem::Specification.new do |spec|
   spec.add_dependency 'factory_bot_rails', '>= 6.5.1'
   spec.add_dependency 'faker', '>= 3.8.0'
   spec.add_dependency 'haml_lint', '>= 0.78.0'
+  spec.add_dependency 'kaminari', '>= 1.3.3'
   spec.add_dependency 'rails', '>= 8.1.0', '< 8.2.0'
   spec.add_dependency 'rspec-rails', '>= 8.1.0'
   spec.add_dependency 'rubocop-capybara', '>= 3.1.0'
