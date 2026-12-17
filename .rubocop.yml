@@ -1,3 +1,5 @@
 inherit_from: ./config/rubocop.yml
 AllCops:
   TargetRubyVersion: 3.3
+  Exclude:
+    - spec/dummy/db/schema.rb

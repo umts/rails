@@ -1,7 +1,8 @@
+import bootstrapPlugin from "@fullcalendar/bootstrap5";
+import "@hotwired/turbo-rails";
 import "bootstrap";
 import { DataTable } from "datatables.net";
 import "datatables.net-bs5";
-import bootstrapPlugin from "@fullcalendar/bootstrap5";
 import { Calendar } from "fullcalendar";
 import dayGridPlugin from "fullcalendar/daygrid";
 import TomSelect from "tom-select";

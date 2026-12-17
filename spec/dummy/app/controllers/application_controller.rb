@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 
 class ApplicationController < ActionController::Base
+  include UMTS::Rails::Auth
+
   before_action :flash_from_session
 
   layout :layout_from_session

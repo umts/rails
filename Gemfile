@@ -12,6 +12,7 @@ gem 'puma', require: false
 gem 'rake', require: false
 gem 'rspec-rails', require: false
 gem 'sqlite3'
+gem 'turbo-rails'
 
 group :development do
   gem 'listen'
