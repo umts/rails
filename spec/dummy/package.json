@@ -6,10 +6,19 @@
     "build:css": "sass app/assets/stylesheets/application.scss:app/assets/builds/application.css --load-path=node_modules --pkg-importer=node --quiet-deps --silence-deprecation=import"
   },
   "dependencies": {
+    "@fontsource-utils/scss": "*",
+    "@fontsource/public-sans": "*",
+    "@fortawesome/fontawesome-free": "*",
+    "@fullcalendar/bootstrap5": "*",
     "@umts/rails": "file:../..",
+    "bootstrap": "*",
+    "datatables.net": "*",
+    "datatables.net-bs5": "*",
+    "fullcalendar": "*",
     "rolldown": "*",
     "run-pty": "*",
-    "sass": "*"
+    "sass": "*",
+    "tom-select": "*"
   },
   "allowScripts": {
     "@parcel/watcher": true
