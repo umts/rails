@@ -499,18 +499,19 @@ PLATFORMS
   x86_64-linux-musl
 
 DEPENDENCIES
-  capybara
+  action_policy
   cssbundling-rails
   dotenv
   faker
+  haml-rails
   jsbundling-rails
+  kaminari
   listen
   overcommit
   propshaft
   puma
   rake
   rspec-rails
-  simplecov
   sqlite3
   turbo-rails
   umts-rails!

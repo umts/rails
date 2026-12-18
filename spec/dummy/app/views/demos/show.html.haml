@@ -1,0 +1,8 @@
+= render layout: 'umts/resource', locals: { nav_expand: 'sm' } do |resource|
+  - resource.heading @feature.camelize
+  - resource.nav_items do
+    = link_to root_path, class: 'nav-link' do
+      %i.fa-solid.fa-times
+      Close
+  - resource.body do
+    = render partial: @feature

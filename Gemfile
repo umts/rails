@@ -4,10 +4,13 @@ source 'https://rubygems.org'
 
 gemspec
 
+gem 'action_policy'
 gem 'cssbundling-rails'
 gem 'dotenv'
 gem 'faker'
+gem 'haml-rails'
 gem 'jsbundling-rails'
+gem 'kaminari'
 gem 'propshaft'
 gem 'puma', require: false
 gem 'rake', require: false
@@ -19,9 +22,4 @@ group :development do
   gem 'listen'
   gem 'overcommit', require: false
   gem 'web-console'
-end
-
-group :test do
-  gem 'capybara'
-  gem 'simplecov', require: false
 end

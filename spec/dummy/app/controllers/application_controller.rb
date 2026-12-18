@@ -10,12 +10,12 @@ class ApplicationController < ActionController::Base
   private
 
   def flash_from_session
-    return unless session[:toggle_flash]
+    return unless session[:flash]
 
-    model = Demo.new.tap(&:validate)
+    model = User.new.tap(&:validate)
     flash_success_now_for(model, :create)
     flash_errors_now_for(model)
   end
 
-  def layout_from_session = "umts/#{session[:toggle_layout] ? 'private' : 'public'}"
+  def layout_from_session = "umts/#{session[:layout].presence || 'public'}"
 end

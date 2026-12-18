@@ -1,9 +1,13 @@
 # frozen_string_literal: true
 
+require_relative 'rails/auth'
 require_relative 'rails/collector'
 require_relative 'rails/core_ext'
+require_relative 'rails/current'
 require_relative 'rails/engine'
 require_relative 'rails/errors'
+require_relative 'rails/policy'
+require_relative 'rails/sessions_controller'
 require_relative 'rails/version'
 
 module UMTS
@@ -22,27 +26,33 @@ module UMTS
 
       def use_dynamic_error_pages!
         ::Rails.application.config.exceptions_app = ::Rails.application.routes
-        @using_dynamic_error_pages = true
+        @@using_dynamic_error_pages = true # rubocop:disable Style/ClassVars
       end
 
       def use_oauth!
-        OmniAuth.config.logger = Rails.logger
-        OmniAuth.config.request_validation_phase = OmniAuth::AuthenticityTokenProtection.new(key: :_csrf_token)
-        Rails.application.config.middleware.use OmniAuth::Builder do
-          provider :entra_id, entra_credentials
-          if Rails.env.development? # simplecov:disable branch
+        require 'omniauth'
+        require 'omniauth-entra-id'
+        require 'omniauth/rails_csrf_protection'
+
+        entra_id = entra_credentials
+
+        ::OmniAuth.config.logger = ::Rails.logger
+        ::OmniAuth.config.request_validation_phase = ::OmniAuth::AuthenticityTokenProtection.new(key: :_csrf_token)
+        ::Rails.application.config.middleware.use ::OmniAuth::Builder do
+          provider :entra_id, entra_id
+          if ::Rails.env.development? # simplecov:disable branch
             # simplecov:disable
             provider :developer, fields: %i[uid email first_name last_name], uid_field: :uid
             # simplecov:enable
           end
         end
-        @using_oauth = true
+        @@using_oauth = true # rubocop:disable Style/ClassVars
       end
 
       def use_university_trademarks!
         ::Rails.application.config.assets.paths += [trademark_root]
         ::Rails.application.config.assets.precompile += trademark_paths
-        @using_university_trademarks = true
+        @@using_university_trademarks = true # rubocop:disable Style/ClassVars
       end
 
       private
