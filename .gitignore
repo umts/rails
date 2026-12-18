@@ -13,3 +13,4 @@
 /vendor/
 umts-rails-*.gem
 umts-rails-*.tgz
+*.local

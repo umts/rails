@@ -5,6 +5,7 @@ source 'https://rubygems.org'
 gemspec
 
 gem 'cssbundling-rails'
+gem 'dotenv'
 gem 'faker'
 gem 'jsbundling-rails'
 gem 'propshaft'
