@@ -7,7 +7,7 @@ module UMTS
     class SessionsController < ::ActionController::Base # rubocop:disable Rails/ApplicationController
       def create
         set_session
-        redirect_to auth_referer || root_path
+        redirect_to auth_referer.presence || request.referer.presence || root_path
       end
 
       def destroy
@@ -23,7 +23,7 @@ module UMTS
 
       def auth_hash = request.env['omniauth.auth']
 
-      def auth_referer = request.env['omniauth.origin'].presence
+      def auth_referer = request.env['omniauth.origin']
 
       def set_session
         session[:entra_uid] = auth_hash.uid
