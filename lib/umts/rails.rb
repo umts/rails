@@ -30,7 +30,7 @@ module UMTS
         @@using_dynamic_error_pages = true # rubocop:disable Style/ClassVars
       end
 
-      def use_oauth!
+      def use_oauth! # rubocop:disable Metrics
         require 'omniauth'
         require 'omniauth-entra-id'
         require 'omniauth/rails_csrf_protection'
