@@ -7,10 +7,12 @@ gemspec
 gem 'action_policy'
 gem 'cssbundling-rails'
 gem 'dotenv'
+gem 'factory_bot_rails'
 gem 'faker'
 gem 'haml-rails'
 gem 'jsbundling-rails'
 gem 'kaminari'
+gem 'paper_trail'
 gem 'propshaft'
 gem 'puma', require: false
 gem 'rake', require: false

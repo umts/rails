@@ -1,5 +1,5 @@
 # frozen_string_literal: true
 
-class UserPolicy
+class UserPolicy < ApplicationPolicy
   def manage? = user == record
 end

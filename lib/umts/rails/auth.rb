@@ -32,7 +32,7 @@ module UMTS
           head :unauthorized
         # simplecov:disable
         elsif ::Rails.env.development?
-          render 'umts/development_login', layout: 'umts/brand/bare', status: :unauthorized
+          render 'umts/development_login', layout: 'umts/bare', status: :unauthorized
         else
           render 'umts/production_login', layout: false, status: :unauthorized
         end

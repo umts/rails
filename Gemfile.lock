@@ -502,12 +502,14 @@ DEPENDENCIES
   action_policy
   cssbundling-rails
   dotenv
+  factory_bot_rails
   faker
   haml-rails
   jsbundling-rails
   kaminari
   listen
   overcommit
+  paper_trail
   propshaft
   puma
   rake

@@ -12,8 +12,9 @@ require_relative 'rails/version'
 
 module UMTS
   module Rails
-    mattr_reader :using_dynamic_error_pages, :using_university_trademarks, :using_oauth
-    mattr_accessor :development_login_users
+    mattr_reader :using_dynamic_error_pages, :using_university_trademarks, :using_oauth, instance_accessor: false
+    mattr_accessor :development_login_users, default: -> { { 'Users' => User.all } }, # simplecov:disable method
+                                             instance_accessor: false
 
     class << self
       def entra_tenant_id = '7bd08b0b-3395-4dc1-94bb-d0b2e56a497f'

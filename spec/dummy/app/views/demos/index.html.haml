@@ -1,5 +1,5 @@
 = render layout: 'umts/resource', locals: { nav_expand: 'sm' } do |resource|
-  - resource.heading 'UMTS Rails'
+  - resource.heading 'Demos'
   - resource.nav_items do
     = link_to 'Link', '#', class: 'nav-link'
     .dropdown
@@ -12,11 +12,12 @@
         %li= button_tag 'Dropdown button', type: 'button', class: 'dropdown-item'
   - resource.body do
     = render layout: 'umts/card' do |card|
-      - card.heading 'Demos'
+      - card.heading 'Features'
       - card.body do
         .list-group.list-group-flush
           :ruby
-            links = { 'Mailer' => "#{rails_mailers_path}/demo_mailer/demo" }.tap do |collect|
+            links = {}.tap do |collect|
+              collect['Mailer'] = "#{rails_mailers_path}/demo_mailer/demo" if Rails.env.development?
               Rails.root.glob('app/views/demos/_*.html.haml').each do |path|
                 feature = path.basename('').to_s.split('.').first.delete_prefix('_')
                 collect[feature.camelize] = demo_path(feature)
