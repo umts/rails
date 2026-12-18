@@ -1,7 +1,6 @@
 # frozen_string_literal: true
 
 require 'omniauth'
-require 'rspec/rails'
 
 module UMTS
   module Rails

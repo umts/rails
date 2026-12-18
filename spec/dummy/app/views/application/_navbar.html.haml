@@ -28,7 +28,7 @@
                 %i.fa-solid.fa-shuffle
                 = session[:layout] == 'private' ? 'Public' : 'Private'
             %li
-              = button_to logout_path, class: 'dropdown-item' do
+              = button_to logout_path, class: 'dropdown-item', 'data-turbo': 'false' do
                 %i.fa-solid.fa-logout
                 Log out
       - else

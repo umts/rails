@@ -7,7 +7,7 @@ module UMTS
     class SessionsController < ::ActionController::Base # rubocop:disable Rails/ApplicationController
       def create
         set_session
-        redirect_to auth_referer.presence || request.referer.presence || root_path
+        redirect_to url_from(auth_referer) || url_from(request.referer) || root_path
       end
 
       def destroy

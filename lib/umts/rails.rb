@@ -59,7 +59,11 @@ module UMTS
       private
 
       # TODO: Replace usages with creds api once on rails 8.2.
-      def creds(*keys) = ::ENV.fetch(keys.join('__').upcase, ::Rails.application.credentials.dig(*keys))
+      def creds(*keys)
+        ::ENV.fetch(keys.join('__').upcase) do
+          ::Rails.application.credentials.dig(*keys) # simplecov:disable
+        end
+      end
 
       def entra_credentials
         { tenant_id: entra_tenant_id,
