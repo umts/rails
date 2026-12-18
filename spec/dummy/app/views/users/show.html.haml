@@ -1,0 +1,23 @@
+= render layout: 'umts/resource', locals: { nav_expand: 'sm' } do |resource|
+  - resource.heading @user.name
+  - resource.body do
+    = render layout: 'umts/card' do |card|
+      - card.heading 'Profile'
+      - card.body do
+        .card-body
+          = fields_for @user do |f|
+            .mb-3
+              = f.label :first_name, class: 'form-label'
+              = f.text_field :first_name, class: 'form-control', readonly: true
+            .mb-3
+              = f.label :last_name, class: 'form-label'
+              = f.text_field :last_name, class: 'form-control', readonly: true
+            .mb-3
+              = f.label :email, class: 'form-label'
+              = f.text_field :email, class: 'form-control', readonly: true
+            .mb-3
+              = f.label :entra_uid, class: 'form-label'
+              = f.text_field :entra_uid, class: 'form-control', readonly: true
+            %div
+              = f.label :entra_upn, class: 'form-label'
+              = f.text_field :entra_upn, class: 'form-control', readonly: true

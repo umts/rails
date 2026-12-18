@@ -10,6 +10,7 @@
     "@fontsource/public-sans": "*",
     "@fortawesome/fontawesome-free": "*",
     "@fullcalendar/bootstrap5": "*",
+    "@hotwired/turbo-rails": "*",
     "@umts/rails": "file:../..",
     "bootstrap": "*",
     "datatables.net": "*",

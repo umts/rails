@@ -1,38 +1,27 @@
-- if @feature.blank?
-  = render layout: 'umts/resource', locals: { nav_expand: 'sm' } do |resource|
-    - resource.heading 'UMTS Rails'
-    - resource.nav_items do
-      = link_to 'Link', '#', class: 'nav-link'
-      .dropdown
-        = button_tag 'Button',
-                     type: 'button',
-                     class: 'nav-link dropdown-toggle',
-                     'data-bs-toggle': 'dropdown',
-                     'aria-expanded': 'false'
-        %ul.dropdown-menu.dropdown-menu-end
-          %li= button_tag 'Dropdown button', type: 'button', class: 'dropdown-item'
-    - resource.body do
-      = render layout: 'umts/card' do |card|
-        - card.heading 'Demos'
-        - card.body do
-          .list-group.list-group-flush
-            :ruby
-              links = { 'Mailer' => "#{rails_mailers_path}/demo_mailer/demo" }.tap do |collect|
-                Rails.root.glob('app/views/demos/*.html.haml').each do |path|
-                  feature = path.basename('').to_s.split('.').first.delete_prefix('_')
-                  next if feature == 'index'
-
-                  collect[feature.camelize] = root_path(feature:)
-                end
+= render layout: 'umts/resource', locals: { nav_expand: 'sm' } do |resource|
+  - resource.heading 'Demos'
+  - resource.nav_items do
+    = link_to 'Link', '#', class: 'nav-link'
+    .dropdown
+      = button_tag 'Button',
+                   type: 'button',
+                   class: 'nav-link dropdown-toggle',
+                   'data-bs-toggle': 'dropdown',
+                   'aria-expanded': 'false'
+      %ul.dropdown-menu.dropdown-menu-end
+        %li= button_tag 'Dropdown button', type: 'button', class: 'dropdown-item'
+  - resource.body do
+    = render layout: 'umts/card' do |card|
+      - card.heading 'Features'
+      - card.body do
+        .list-group.list-group-flush
+          :ruby
+            links = {}.tap do |collect|
+              collect['Mailer'] = "#{rails_mailers_path}/demo_mailer/demo" if Rails.env.development?
+              Rails.root.glob('app/views/demos/_*.html.haml').each do |path|
+                feature = path.basename('').to_s.split('.').first.delete_prefix('_')
+                collect[feature.camelize] = demo_path(feature)
               end
-            - links.sort.each do |name, path|
-              = link_to name, path, class: 'list-group-item list-group-item-action'
-- else
-  = render layout: 'umts/resource', locals: { nav_expand: 'sm' } do |resource|
-    - resource.heading @feature.camelize
-    - resource.nav_items do
-      = link_to root_path, class: 'nav-link' do
-        %i.fa-solid.fa-times
-        Close
-    - resource.body do
-      = render partial: @feature
+            end
+          - links.sort.each do |name, path|
+            = link_to name, path, class: 'list-group-item list-group-item-action'

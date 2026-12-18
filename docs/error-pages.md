@@ -10,6 +10,6 @@ UMTS::Rails.use_dynamic_error_pages!
 # app/controllers/errors_controller.rb
 
 class ErrorsController < ApplicationController
-  include UMTS::Rails::ErrorsController
+  include UMTS::Rails::Errors
 end
 ```

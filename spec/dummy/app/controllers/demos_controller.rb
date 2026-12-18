@@ -2,6 +2,11 @@
 
 class DemosController < ApplicationController
   def index
-    @feature = params[:feature]
+    authorize!
+  end
+
+  def show
+    authorize!
+    @feature = params[:id]
   end
 end

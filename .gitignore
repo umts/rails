@@ -7,8 +7,10 @@
 /spec/dummy/log/
 /spec/dummy/node_modules/
 /spec/dummy/public/assets/
+/spec/dummy/storage/
 /spec/dummy/tmp/
 /spec/examples.txt
 /vendor/
 umts-rails-*.gem
 umts-rails-*.tgz
+*.local

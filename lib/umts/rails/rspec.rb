@@ -1,11 +1,13 @@
 # frozen_string_literal: true
 
+require_relative 'rspec/auth_helper'
+
 # simplecov:disable
 module UMTS
   module Rails
     module RSpec
       class << self
-        def use_default_spec_helper! # rubocop:disable Metrics
+        def use_spec_helper! # rubocop:disable Metrics
           require 'simplecov'
 
           ::SimpleCov.start 'rails' do
@@ -35,7 +37,7 @@ module UMTS
           end
         end
 
-        def use_default_rails_helper! # rubocop:disable Metrics
+        def use_rails_helper! # rubocop:disable Metrics
           # rubocop:disable-next Rails/Exit
           abort('The Rails environment is running in production mode!') if ::Rails.env.production?
 
@@ -82,6 +84,11 @@ module UMTS
               with.library :rails
             end
           end
+        end
+
+        def use_auth_helper!
+          ::OmniAuth.config.test_mode = true
+          ::RSpec.configuration.include ::UMTS::Rails::RSpec::AuthHelper
         end
       end
     end

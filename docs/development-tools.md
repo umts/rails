@@ -35,7 +35,7 @@ export { default } from "@umts/rails/oxlint";
 # spec/spec_helper.rb
 require 'umts/rails/rspec'
 
-UMTS::Rails::RSpec.use_default_spec_helper!
+UMTS::Rails::RSpec.use_spec_helper!
 ```
 
 ```ruby
@@ -44,7 +44,7 @@ UMTS::Rails::RSpec.use_default_spec_helper!
 ENV['RAILS_ENV'] ||= 'test'
 require_relative '../config/environment'
 
-UMTS::Rails::RSpec.use_default_rails_helper!
+UMTS::Rails::RSpec.use_rails_helper!
 ```
 
 ## rubocop
